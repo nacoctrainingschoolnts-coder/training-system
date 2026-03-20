@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <title>Training Management System</title>
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    .card { border: 1px solid #ccc; padding: 10px; margin: 10px; border-radius: 10px; }
+    button { margin: 5px; }
+  </style>
+</head>
+
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+
+function App() {
+  const [recruits, setRecruits] = React.useState([]);
+  const [name, setName] = React.useState("");
+  const [money, setMoney] = React.useState("");
+
+  const addRecruit = () => {
+    if (!name || !money) return;
+    setRecruits([...recruits, { name, balance: Number(money) }]);
+    setName("");
+    setMoney("");
+  };
+
+  return (
+    <div>
+      <h2>Add Recruit</h2>
+      <input placeholder="Name" value={name} onChange={e => setName(e.target.value)} />
+      <input placeholder="Money" value={money} onChange={e => setMoney(e.target.value)} />
+      <button onClick={addRecruit}>Add</button>
+
+      <h2>Recruits</h2>
+      {recruits.map((r, i) => (
+        <div key={i} className="card">
+          {r.name} - ₵{r.balance}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+
+</script>
+
+</body>
+</html>
